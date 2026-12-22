@@ -260,4 +260,21 @@ public class MainActivityTest {
 
     assertTrue("the pool is shut down with the screen", a.pool.isShutdown());
   }
+
+  @Test
+  public void aConnectionThatCannotBeOpenedAtAllIsReported() throws Exception {
+    MainActivity a = activity();
+    ((EditText) findEditText(a)).setText(TOKEN);
+    MainActivity.Opener shipped = MainActivity.openConnectionFor;
+    MainActivity.openConnectionFor = url -> { throw new IllegalStateException("no network stack"); };
+    try {
+      button(a, "Check backend").performClick();
+      String shown = awaitAnswer(a);
+
+      assertTrue("the failure is named: " + shown, shown.startsWith("Request failed: "));
+      assertEquals("and the screen says nothing was answered", false, shown.contains("HTTP"));
+    } finally {
+      MainActivity.openConnectionFor = shipped;
+    }
+  }
 }

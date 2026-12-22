@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vanipy.sapi.MainActivityTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T04:46:26" hostname="modal" time="13.44">
+  <properties/>
+  <testcase name="theBalanceButtonAsksItsOwnPath" classname="com.vanipy.sapi.MainActivityTest" time="10.897"/>
+  <testcase name="aTokenThatIsNotSixtyFourHexCharactersIsRefusedBeforeAnyCall" classname="com.vanipy.sapi.MainActivityTest" time="0.363"/>
+  <testcase name="leavingTheScreenStopsItsWorkerThread" classname="com.vanipy.sapi.MainActivityTest" time="0.365"/>
+  <testcase name="theScreenOffersBothChecksAndSaysWhereTheCredentialsLive" classname="com.vanipy.sapi.MainActivityTest" time="0.287"/>
+  <testcase name="aGoodTokenAsksTheBackendAndShowsWhatCameBack" classname="com.vanipy.sapi.MainActivityTest" time="0.461"/>
+  <testcase name="aConnectionThatCannotBeOpenedAtAllIsReported" classname="com.vanipy.sapi.MainActivityTest" time="0.409"/>
+  <testcase name="anErrorStatusShowsTheErrorBodyNotTheEmptyStream" classname="com.vanipy.sapi.MainActivityTest" time="0.33"/>
+  <testcase name="aBackendThatIsNotThereIsReportedWithoutCrashing" classname="com.vanipy.sapi.MainActivityTest" time="0.326"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

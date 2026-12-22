@@ -1,0 +1,57 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:39-618
+INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:39-618
+INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:39-618
+INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:39-618
+	package
+		INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:49-107
+uses-permission#android.permission.INTERNET
+ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:108-169
+	android:name
+		ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:125-167
+application
+ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:169-607
+INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:169-607
+	android:extractNativeLibs
+		INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml
+	android:label
+		ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:247-279
+	android:icon
+		ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:210-246
+	android:allowBackup
+		ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:182-209
+	android:networkSecurityConfig
+		ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:280-340
+	android:usesCleartextTraffic
+		ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:341-377
+activity#com.vanipy.sapi.MainActivity
+ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:378-593
+	android:exported
+		ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:417-440
+	android:name
+		ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:388-416
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:441-582
+action#android.intent.action.MAIN
+ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:456-507
+	android:name
+		ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:464-505
+category#android.intent.category.LAUNCHER
+ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:507-566
+	android:name
+		ADDED from /workspace/w/sapi/app/src/main/AndroidManifest.xml:1:517-564
+uses-sdk
+INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml
+INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /workspace/w/sapi/app/src/main/AndroidManifest.xml

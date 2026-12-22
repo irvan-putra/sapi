@@ -1,0 +1,2 @@
+com.vanipy.sapi:xml/network_security_config = 0x7f020000
+com.vanipy.sapi:drawable/ic_launcher = 0x7f010000

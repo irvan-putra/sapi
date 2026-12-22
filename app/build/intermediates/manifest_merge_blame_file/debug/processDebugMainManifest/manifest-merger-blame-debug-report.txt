@@ -1,0 +1,48 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.vanipy.sapi"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="23"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:108-169
+11-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:125-167
+12
+13    <application
+13-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:169-607
+14        android:allowBackup="false"
+14-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:182-209
+15        android:debuggable="true"
+16        android:extractNativeLibs="false"
+17        android:icon="@drawable/ic_launcher"
+17-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:210-246
+18        android:label="sapi bca sandbox"
+18-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:247-279
+19        android:networkSecurityConfig="@xml/network_security_config"
+19-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:280-340
+20        android:usesCleartextTraffic="false" >
+20-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:341-377
+21        <activity
+21-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:378-593
+22            android:name="com.vanipy.sapi.MainActivity"
+22-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:388-416
+23            android:exported="true" >
+23-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:417-440
+24            <intent-filter>
+24-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:441-582
+25                <action android:name="android.intent.action.MAIN" />
+25-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:456-507
+25-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:464-505
+26
+27                <category android:name="android.intent.category.LAUNCHER" />
+27-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:507-566
+27-->/workspace/w/sapi/app/src/main/AndroidManifest.xml:1:517-564
+28            </intent-filter>
+29        </activity>
+30    </application>
+31
+32</manifest>
