@@ -249,4 +249,15 @@ public class MainActivityTest {
     }
     return null;
   }
+
+  @Test
+  public void leavingTheScreenStopsItsWorkerThread() {
+    org.robolectric.android.controller.ActivityController<MainActivity> controller =
+        Robolectric.buildActivity(MainActivity.class).setup();
+    MainActivity a = controller.get();
+
+    controller.destroy();
+
+    assertTrue("the pool is shut down with the screen", a.pool.isShutdown());
+  }
 }
