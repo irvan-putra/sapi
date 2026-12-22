@@ -1,0 +1,22 @@
+{
+ "totals": {
+  "instructions": 282,
+  "branches": 5,
+  "functions": 9,
+  "lines": 1
+ },
+ "files": {
+  "instructions": {
+   "com/vanipy/sapi/MainActivity.java": 282
+  },
+  "branches": {
+   "com/vanipy/sapi/MainActivity.java": 5
+  },
+  "functions": {
+   "com/vanipy/sapi/MainActivity.java": 9
+  },
+  "lines": {
+   "com/vanipy/sapi/MainActivity.java": 1
+  }
+ }
+}
