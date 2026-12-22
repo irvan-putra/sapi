@@ -7,8 +7,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import com.sun.net.httpserver.HttpServer;
-
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -18,8 +16,11 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
-import java.net.InetSocketAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -37,33 +38,65 @@ public class MainActivityTest {
   private static final String TOKEN = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
   private static final int PORT = 8787;
 
-  private HttpServer server;
+  private ServerSocket server;
+  private Thread acceptor;
   private final List<String> requests = new CopyOnWriteArrayList<>();
   private final List<String> authorizations = new CopyOnWriteArrayList<>();
   private volatile int status = 200;
   private volatile String body = "{\"balance\":42}";
 
+  /**
+   * A tiny HTTP server on the address the app calls. Written by hand rather than mocked: the app's
+   * own request line, header and response handling are what this test is about.
+   */
   @Before
   public void startBackend() throws Exception {
-    server = HttpServer.create(new InetSocketAddress("127.0.0.1", PORT), 0);
-    server.createContext(
-        "/",
-        exchange -> {
-          requests.add(exchange.getRequestURI().getPath());
-          authorizations.add(exchange.getRequestHeaders().getFirst("Authorization"));
-          byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
-          exchange.sendResponseHeaders(status, bytes.length);
-          try (OutputStream out = exchange.getResponseBody()) {
-            out.write(bytes);
-          }
-        });
-    server.setExecutor(null);
-    server.start();
+    server = new ServerSocket(PORT, 4, java.net.InetAddress.getByName("127.0.0.1"));
+    acceptor =
+        new Thread(
+            () -> {
+              while (!server.isClosed()) {
+                try (Socket socket = server.accept()) {
+                  BufferedReader in =
+                      new BufferedReader(
+                          new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
+                  String requestLine = in.readLine();
+                  String header;
+                  String authorization = null;
+                  while ((header = in.readLine()) != null && !header.isEmpty()) {
+                    if (header.toLowerCase().startsWith("authorization:")) {
+                      authorization = header.substring("authorization:".length()).trim();
+                    }
+                  }
+                  if (requestLine != null) {
+                    String[] parts = requestLine.split(" ");
+                    requests.add(parts.length > 1 ? parts[1] : "");
+                    authorizations.add(authorization == null ? "" : authorization);
+                  }
+                  byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
+                  OutputStream out = socket.getOutputStream();
+                  out.write(
+                      ("HTTP/1.1 "
+                              + status
+                              + (status == 200 ? " OK" : " Error")
+                              + "\r\nContent-Length: "
+                              + bytes.length
+                              + "\r\n\r\n")
+                          .getBytes(StandardCharsets.UTF_8));
+                  out.write(bytes);
+                  out.flush();
+                } catch (Exception closed) {
+                  return;
+                }
+              }
+            });
+    acceptor.setDaemon(true);
+    acceptor.start();
   }
 
   @After
-  public void stopBackend() {
-    server.stop(0);
+  public void stopBackend() throws Exception {
+    server.close();
   }
 
   private MainActivity activity() {
@@ -176,7 +209,7 @@ public class MainActivityTest {
 
   @Test
   public void aBackendThatIsNotThereIsReportedWithoutCrashing() throws Exception {
-    server.stop(0);
+    server.close();
     MainActivity a = activity();
     ((EditText) findEditText(a)).setText(TOKEN);
 
