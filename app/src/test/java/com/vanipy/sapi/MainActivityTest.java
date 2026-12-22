@@ -183,7 +183,7 @@ public class MainActivityTest {
   }
 
   @Test
-  public void aGoodTokenAsksTheBackendAndShowsWhatCameBack() {
+  public void aGoodTokenAsksTheBackendAndShowsWhatCameBack() throws Exception {
     MainActivity a = activity();
     ((EditText) findEditText(a)).setText(TOKEN);
 
@@ -198,7 +198,7 @@ public class MainActivityTest {
   }
 
   @Test
-  public void theBalanceButtonAsksItsOwnPath() {
+  public void theBalanceButtonAsksItsOwnPath() throws Exception {
     MainActivity a = activity();
     ((EditText) findEditText(a)).setText(TOKEN);
 
@@ -209,7 +209,7 @@ public class MainActivityTest {
   }
 
   @Test
-  public void anErrorStatusShowsTheErrorBodyNotTheEmptyStream() {
+  public void anErrorStatusShowsTheErrorBodyNotTheEmptyStream() throws Exception {
     status = 401;
     body = "{\"error\":\"bad token\"}";
     MainActivity a = activity();
