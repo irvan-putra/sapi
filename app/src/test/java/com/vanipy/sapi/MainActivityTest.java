@@ -107,6 +107,22 @@ public class MainActivityTest {
     Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(millis));
   }
 
+  /**
+   * Waits for the app to show something other than the request it just started. The call runs on the
+   * app's own thread and answers on the main looper, so the test has to let real time pass and drain
+   * the looper until the answer lands; idling alone would only run what is already queued.
+   */
+  private static String awaitAnswer(MainActivity a) throws Exception {
+    long deadline = System.currentTimeMillis() + 15000;
+    while (System.currentTimeMillis() < deadline) {
+      idle(50);
+      String shown = output(a).getText().toString();
+      if (!shown.equals("Requesting\u2026")) return shown;
+      Thread.sleep(50);
+    }
+    return output(a).getText().toString();
+  }
+
   private static Button button(MainActivity a, String label) {
     android.view.ViewGroup root = (android.view.ViewGroup) a.findViewById(android.R.id.content);
     return find(root, label);
@@ -172,7 +188,7 @@ public class MainActivityTest {
     ((EditText) findEditText(a)).setText(TOKEN);
 
     button(a, "Check backend").performClick();
-    idle(1500);
+    awaitAnswer(a);
 
     assertEquals("the health path is the one asked for", List.of("/health"), requests);
     assertEquals("with the token as a bearer", "Bearer " + TOKEN, authorizations.get(0));
@@ -187,7 +203,7 @@ public class MainActivityTest {
     ((EditText) findEditText(a)).setText(TOKEN);
 
     button(a, "Test BCA balance").performClick();
-    idle(1500);
+    awaitAnswer(a);
 
     assertEquals(List.of("/balance"), requests);
   }
@@ -200,9 +216,8 @@ public class MainActivityTest {
     ((EditText) findEditText(a)).setText(TOKEN);
 
     button(a, "Check backend").performClick();
-    idle(1500);
+    String shown = awaitAnswer(a);
 
-    String shown = output(a).getText().toString();
     assertTrue("the status is shown: " + shown, shown.startsWith("HTTP 401"));
     assertTrue("with the body the backend sent for it: " + shown, shown.contains("bad token"));
   }
@@ -214,9 +229,8 @@ public class MainActivityTest {
     ((EditText) findEditText(a)).setText(TOKEN);
 
     button(a, "Check backend").performClick();
-    idle(6000);
+    String shown = awaitAnswer(a);
 
-    String shown = output(a).getText().toString();
     assertTrue("the failure is named: " + shown, shown.startsWith("Request failed: "));
   }
 
