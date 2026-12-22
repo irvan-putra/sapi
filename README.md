@@ -80,3 +80,12 @@ app/build/outputs/apk/debug/app-debug.apk
 Pushing to GitHub also runs the included GitHub Actions workflow and publishes `sapi-debug-apk` as a workflow artifact.
 
 Built with AI assistance (Instinct, Rapi (biks.ai) and others). Not everything has been reviewed by Irvan.
+
+## Who wrote the commits
+
+Commits here carry `irvan-putra <irvan.putra@gmail.com>`, with one exception: the first two,
+"Add Hello World Android app and APK build workflow" (19 November 2026), carry
+`Adithya Rowi <adithyarowi@gmail.com>`. That is Rapi's founder, and those commits stay his
+(Irvan, app chat 2026-12-22). The address is recorded as a known third party in patuh's
+`conventions.json`, so the family's commit-identity check passes it instead of failing the
+repository, and nothing rewrites it.
