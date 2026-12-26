@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: sapi-coverage-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
