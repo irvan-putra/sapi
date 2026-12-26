@@ -79,6 +79,12 @@ app/build/outputs/apk/debug/app-debug.apk
 
 Pushing to GitHub also runs the included GitHub Actions workflow and publishes `sapi-debug-apk` as a workflow artifact.
 
+## Roadmap
+
+One line per open item, and the line points at the issue that carries it.
+
+- [#3 Coverage gate at 100%, no exclusions: JVM unit tests, the ratchet, and the emulator smoke in the check list](https://github.com/irvan-putra/sapi/issues/3)
+
 Built with AI assistance (Instinct, Rapi (biks.ai) and others). Not everything has been reviewed by Irvan.
 
 ## Who wrote the commits
